@@ -1,6 +1,12 @@
 # ChatFlow — Full-Stack Messenger & AI Chat
 
-A modern full-stack application featuring **ChatFlow Messenger** (real-time messaging with WebSocket) and **ChatFlow AI** (LLM-powered conversations with SSE streaming). Two independent applications, fully tested, production-ready, and deployed to public demonstrations.
+**Messenger** · [Live demo](https://hwen020-chatflow-messenger-demo-4olx.onrender.com) · [Project showcase](https://hwen020.github.io/hwen020/messenger.html) · [Screenshot gallery](https://hwen020.github.io/hwen020/messenger.html#gallery) · [Architecture](https://hwen020.github.io/hwen020/messenger.html#architecture) · [Source code](https://github.com/hwen020/Chat-Demo/tree/main/apps/messenger)
+
+**AI Chat** · [Live demo](https://hwen020-chatflow-ai-demo-4olx.onrender.com) · [Project showcase](https://hwen020.github.io/hwen020/ai.html) · [Screenshot gallery](https://hwen020.github.io/hwen020/ai.html#gallery) · [Architecture](https://hwen020.github.io/hwen020/ai.html#architecture) · [Source code](https://github.com/hwen020/Chat-Demo/tree/main/apps/ai-chat)
+
+Each showcase generates fresh sample addresses. Register with a disposable password and use fictional content only. For Messenger, open two independent browser profiles. For AI Chat, look for **Mock active**. The public demo uses simulated responses.
+
+On 23 December 2026, fresh browser sessions verified two-way messaging, group delivery, history, search and mobile layout. AI checks covered partial SSE replies, follow-up turns, reload, search, stop, retry and regeneration. Model quality, real API usage, unread indicators and attachments were outside this run.
 
 ## Overview
 
@@ -32,12 +38,14 @@ Both applications share:
 
 ## Messenger
 
+[Live demo](https://hwen020-chatflow-messenger-demo-4olx.onrender.com) · [Project showcase](https://hwen020.github.io/hwen020/messenger.html) · [Screenshot gallery](https://hwen020.github.io/hwen020/messenger.html#gallery) · [Architecture](https://hwen020.github.io/hwen020/messenger.html#architecture) · [Source code](https://github.com/hwen020/Chat-Demo/tree/main/apps/messenger)
+
 **Real-time messaging platform with group conversations and persistent history.**
 
 ### Features
 - 🔐 Secure session-based authentication
 - 💬 Private direct messages and group conversations
-- 🔍 Full-text search over contacts and conversation history
+- 🔍 Search by conversation title and message text
 - 📜 Paginated message history with cursor-based pagination
 - ⚡ Real-time delivery via WebSocket
 - 📊 Redis Pub/Sub for multi-instance coordination (local deployment)
@@ -68,11 +76,13 @@ docker compose up --build messenger
 
 ## AI Chat
 
+[Live demo](https://hwen020-chatflow-ai-demo-4olx.onrender.com) · [Project showcase](https://hwen020.github.io/hwen020/ai.html) · [Screenshot gallery](https://hwen020.github.io/hwen020/ai.html#gallery) · [Architecture](https://hwen020.github.io/hwen020/ai.html#architecture) · [Source code](https://github.com/hwen020/Chat-Demo/tree/main/apps/ai-chat)
+
 **Multi-turn conversational workspace with LLM integration and streaming responses.**
 
 ### Features
 - 🤖 Multi-turn conversation management
-- 🔀 Model selection (OpenAI or labeled Mock mode)
+- 🔀 Server-configured provider with labeled Mock mode on the public demo
 - 🌊 Server-sent events (SSE) with incremental response streaming
 - ⏸️ Cancel mid-generation and retry synthesis
 - ✏️ Edit prompts and regenerate responses
@@ -295,10 +305,10 @@ The older V1 implementation is preserved for historical reference but is no long
 ## Security & Privacy
 
 ✅ **Public demos use synthetic data only**
-- No real user data stored
+- Use fictional messages and disposable addresses only
 - Demo accounts use `@example.test` email domain
 - Mock AI provider for public demonstration
-- No sensitive credentials exposed in frontend or logs
+- Keep provider credentials out of the client and logs
 
 ✅ **Environment variables** (`DATABASE_URL`, `OPENAI_API_KEY`) are **server-side only**
 
@@ -335,12 +345,6 @@ This is a learning and portfolio project. The codebase demonstrates:
 - TypeScript and React best practices
 
 For questions or feedback, open an issue or review the documentation above.
-
----
-
-## License
-
-[Specify your license here, e.g., MIT]
 
 ---
 
