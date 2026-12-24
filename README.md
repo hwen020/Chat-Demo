@@ -4,7 +4,7 @@
 
 **AI Chat** · [Live demo](https://hwen020-chatflow-ai-demo-4olx.onrender.com) · [Project showcase](https://hwen020.github.io/hwen020/ai.html) · [Screenshot gallery](https://hwen020.github.io/hwen020/ai.html#gallery) · [Architecture](https://hwen020.github.io/hwen020/ai.html#architecture) · [Source code](https://github.com/hwen020/Chat-Demo/tree/main/apps/ai-chat)
 
-Each showcase generates fresh sample addresses. Register with a disposable password and use fictional content only. For Messenger, open two independent browser profiles. For AI Chat, look for **Mock active**. The public demo uses simulated responses.
+Use the guest buttons for a new synthetic account without typing credentials. Signing out ends guest access. Use fictional content only. For Messenger, open the [paired demo instructions](https://hwen020.github.io/hwen020/messenger.html#demo) and use independent browser profiles for Alex and Sam. For AI Chat, look for **Mock active**. The public demo uses simulated responses.
 
 On 23 December 2026, fresh browser sessions verified two-way messaging, group delivery, history, search and mobile layout. AI checks covered partial SSE replies, follow-up turns, reload, search, stop, retry and regeneration. Model quality, real API usage, unread indicators and attachments were outside this run.
 

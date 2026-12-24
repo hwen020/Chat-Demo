@@ -3,7 +3,7 @@ services:
     name: hwen020-chatflow-messenger-demo
     runtime: docker
     plan: free
-    branch: feat/chatflow-monorepo
+    branch: main
     dockerfilePath: ./apps/messenger/Dockerfile
     dockerContext: .
     dockerCommand: /bin/sh /app/render-start.sh
@@ -20,7 +20,7 @@ services:
     name: hwen020-chatflow-ai-demo
     runtime: docker
     plan: free
-    branch: feat/chatflow-monorepo
+    branch: main
     dockerfilePath: ./apps/ai-chat/Dockerfile
     dockerContext: .
     dockerCommand: /bin/sh /app/render-start.sh

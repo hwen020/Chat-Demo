@@ -24,7 +24,7 @@ flowchart LR
 
 1. Sign in to Render and Neon and inspect the free quota. Match any existing demo-only services before importing the Blueprint. Keep existing unrelated services and databases in place.
 2. Select or create **two isolated Neon Free databases** for synthetic demos in an available region. Use separate roles and credentials. Copy distinct TLS connection strings from the Neon dashboard directly to the corresponding Render secret fields.
-3. In Render, select **New > Blueprint**, authorize the existing repository if prompted, then select branch `feat/chatflow-monorepo` and the root [render.yaml](../render.yaml). Verify that both resources display **Free**, each points to its own empty or demo-only database, and the selected workspace will not incur overage. Stop if card enrollment or paid resources are required.
+3. In Render, select **New > Blueprint**, authorize the existing repository if prompted, then select branch `main` and the root [render.yaml](../render.yaml). Verify that both resources display **Free**, each points to its own empty or demo-only database, and the selected workspace will not incur overage. Stop if card enrollment or paid resources are required.
 4. Enter each `DATABASE_URL` in the Render secret prompt and apply. Each web service runs its own Alembic revision before starting. Record both assigned HTTPS URLs and check `/readyz`. The frontend and backend share an origin for each candidate service.
 5. Hand back only the service URLs or an authorized connector session. Passwords and database URLs belong in the respective dashboards.
 
@@ -32,7 +32,7 @@ On Render, the backend uses its exact `RENDER_EXTERNAL_URL` as the mutation and 
 
 ## Public browser gate
 
-Run the existing end-to-end suites from the respective web directories with `CHATFLOW_EXPECT_PUBLIC_DEMO=1`, pointing `MESSENGER_WEB` and `CHATFLOW_WEB` to the assigned HTTPS origins. Keep users isolated with unique `@example.test` registrations. There are no shared demo credentials. Use sample messages and prompts.
+Run the existing end-to-end suites from the respective web directories with `CHATFLOW_EXPECT_PUBLIC_DEMO=1`, pointing `MESSENGER_WEB` and `CHATFLOW_WEB` to the assigned HTTPS origins. Keep users isolated with unique `@example.test` registrations. Guest entry creates a new synthetic registration with a browser-generated random password. Signing out ends guest access. There are no shared demo credentials. Use sample messages and prompts.
 
 - Messenger desktop and 390px tests cover direct and group messages, search, reload, and ordering. On the live URLs also verify history pagination with 51 messages and an explicit socket disconnect or Render wake-up. Use three synthetic users to check nonmember isolation.
 - AI Chat desktop and mobile tests cover visible Mock labeling, SSE increments and replay, cancellation, editing, regeneration, restoration, and reload. On the live URL check that a delta is visible before completion.

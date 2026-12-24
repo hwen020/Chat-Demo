@@ -15,10 +15,25 @@ class SocketUnavailable extends Error {}
 const describe = (error: unknown) => error instanceof ApiError
   ? error.code.replaceAll('_', ' ') : 'Connection failed. Try again.'
 
-function SignIn({ onAccount }: { onAccount: (account: Account) => void }) {
+function SignIn({ onAccount, demo }: { demo: boolean; onAccount: (account: Account) => void }) {
   const [register, setRegister] = useState(false)
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
+  const pair = /^#(alex|sam|avery)\.([0-9a-f]{12})$/.exec(location.hash)
+  const guest = pair?.[1] ?? 'alex'
+  const guestLabel = pair ? `Try as ${guest[0].toUpperCase() + guest.slice(1)}` : 'Try Messenger as a guest'
+
+  async function tryDemo() {
+    if (!demo || busy) return
+    setBusy(true)
+    setError('')
+    try {
+      const email = `${guest}.${pair?.[2] ?? crypto.randomUUID().slice(-12)}@example.test`
+      const account = await api<Account>('/auth/register', 'POST', { email, password: crypto.randomUUID() })
+      if (pair) history.replaceState(null, '', location.pathname + location.search)
+      onAccount(account)
+    } catch (err) { setError(describe(err)) } finally { setBusy(false) }
+  }
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     const form = new FormData(event.currentTarget)
@@ -31,6 +46,10 @@ function SignIn({ onAccount }: { onAccount: (account: Account) => void }) {
   return <main className="sign-in"><form onSubmit={submit}>
     <div className="brand">ChatFlow Messenger</div>
     <h1>{register ? 'Create an account' : 'Sign in'}</h1>
+    {demo && !register && <>
+      <button type="button" className="primary" disabled={busy} onClick={tryDemo}>{guestLabel}</button>
+      <small>Creates a synthetic account. Signing out ends your access. <a href="https://hwen020.github.io/hwen020/messenger.html#demo">Try two users</a></small>
+    </>}
     <label>Email<input name="email" type="email" required autoComplete="email" /></label>
     <label>Password<input name="password" type="password" minLength={10} required
       autoComplete={register ? 'new-password' : 'current-password'} /></label>
@@ -303,7 +322,7 @@ function Workspace({ account, onLogout }: { account: Account; onLogout: () => vo
   </main>
 }
 
-function App() {
+function App({ demo }: { demo: boolean }) {
   const [account, setAccount] = useState<Account | null>()
   const [failed, setFailed] = useState(false)
   useEffect(() => {
@@ -314,15 +333,15 @@ function App() {
   }, [])
   if (failed) return <main className="sign-in"><p role="alert">Messenger could not connect. <button onClick={() => location.reload()}>Retry</button></p></main>
   if (account === undefined) return <main className="sign-in" role="status">Loading Messenger…</main>
-  return account ? <Workspace account={account} onLogout={() => setAccount(null)} /> : <SignIn onAccount={setAccount} />
+  return account ? <Workspace account={account} onLogout={() => setAccount(null)} /> : <SignIn demo={demo} onAccount={setAccount} />
 }
 
-function DemoNotice() {
+function Root() {
   const [enabled, setEnabled] = useState(false)
   useEffect(() => {
     api<{ enabled: boolean }>('/demo').then(result => setEnabled(result.enabled)).catch(() => undefined)
   }, [])
-  return enabled ? <div className="demo-notice">Demo / Synthetic Data. Register with a unique @example.test address and use sample messages only.</div> : null
+  return <>{enabled && <div className="demo-notice">Demo / Synthetic Data. Use sample messages only. Guest addresses end in @example.test.</div>}<App demo={enabled} /></>
 }
 
-createRoot(document.getElementById('root')!).render(<><DemoNotice /><App /></>)
+createRoot(document.getElementById('root')!).render(<Root />)
